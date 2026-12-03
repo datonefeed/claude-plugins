@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mỗi sáng thứ Hai. Ghim cũ KHÔNG hỏng lúc ai đó sửa file này - nó hỏng lúc một kho PLUGIN
+    # gắn thẻ mới, tức là một sự kiện xảy ra ở kho khác. Một phép kiểm chỉ chạy khi có người sửa
+    # kho này thì mãi không bao giờ thấy.
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  manifest:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bài kiểm
+        run: node --test tests/*.test.mjs
+
+      - name: marketplace.json đọc được và đủ khoá bắt buộc
+        run: |
+          node -e "
+            const m = require('./.claude-plugin/marketplace.json')
+            const miss = ['name','owner','plugins'].filter((k) => !(k in m))
+            if (miss.length) { console.error('thiếu khoá bắt buộc: ' + miss.join(', ')); process.exit(1) }
+            if (typeof m.owner !== 'object' || !m.owner.name) { console.error('owner phải là object có name'); process.exit(1) }
+            for (const p of m.plugins) {
+              if (!p.name || !p.source) { console.error('mục plugin thiếu name hoặc source'); process.exit(1) }
+            }
+            console.log('marketplace.json: ' + m.plugins.length + ' plugin, đủ khoá bắt buộc')
+          "
+
+  # Ghim có còn khớp thẻ mới nhất của ba kho plugin không.
+  # Cần `gh`, vốn có sẵn trên runner GitHub. KHÔNG dùng --exit-zero: ở đây ta CẦN nó đỏ.
+  pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ghim còn khớp thẻ mới nhất
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-pins.mjs

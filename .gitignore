@@ -1,0 +1,11 @@
+# Phụ thuộc và rác hệ điều hành
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Thông tin đăng nhập - không bao giờ được vào kho
+.env
+.env.*
+*.pem
+*.key
+*.p12

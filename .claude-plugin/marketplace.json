@@ -1,0 +1,61 @@
+{
+  "name": "datonefeed-plugins",
+  "description": "Ba plugin Claude Code nối nhau bằng file: bàn giao thiết kế, luật thành bài kiểm, luật và ghi nhớ cho agent.",
+  "owner": {
+    "name": "Phạm Thành Đạt",
+    "url": "https://github.com/datonefeed"
+  },
+  "plugins": [
+    {
+      "name": "html-to-code-handoff",
+      "source": {
+        "source": "github",
+        "repo": "datonefeed/html-to-code-handoff",
+        "ref": "v0.3.0"
+      },
+      "description": "Parity audit cho bàn giao thiết kế: sinh bảng đối chiếu bằng script, dựng theo bảng, để một vai KHÁC chấm, rồi chạy và xem tận mắt từng trạng thái.",
+      "license": "MIT",
+      "homepage": "https://github.com/datonefeed/html-to-code-handoff",
+      "tags": [
+        "design-handoff",
+        "frontend",
+        "parity",
+        "review"
+      ]
+    },
+    {
+      "name": "rules-to-tests",
+      "source": {
+        "source": "github",
+        "repo": "datonefeed/rules-to-tests",
+        "ref": "v0.3.0"
+      },
+      "description": "Biến luật hay bị quên thành bài kiểm đọc mã nguồn, chạy được trong CI mà không cần cơ sở dữ liệu.",
+      "license": "MIT",
+      "homepage": "https://github.com/datonefeed/rules-to-tests",
+      "tags": [
+        "architecture-tests",
+        "fitness-functions",
+        "linting",
+        "ci"
+      ]
+    },
+    {
+      "name": "ai-rules-setup",
+      "source": {
+        "source": "github",
+        "repo": "datonefeed/ai-rules-setup",
+        "ref": "v0.3.0"
+      },
+      "description": "Tổ chức luật và ghi nhớ cho AI agent trong một dự án: ba tầng luật, một nguồn luật duy nhất, kho ghi nhớ có mục lục.",
+      "license": "MIT",
+      "homepage": "https://github.com/datonefeed/ai-rules-setup",
+      "tags": [
+        "agents-md",
+        "claude-md",
+        "agent-rules",
+        "memory"
+      ]
+    }
+  ]
+}

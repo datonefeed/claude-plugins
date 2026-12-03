@@ -1,0 +1,11 @@
+# Mọi file văn bản nhận về dưới dạng LF, ở mọi hệ điều hành.
+#
+# Vì sao bắt buộc: bài kiểm `suiteSha` băm BYTE THÔ của `tests/lib/skill-suite.mjs`. Không có
+# dòng này thì Git for Windows (mặc định `core.autocrlf=true`) trả về file CRLF, sha lệch, và
+# bài kiểm đỏ ngay lần chạy đầu sau khi clone - vì một lý do không liên quan gì tới code.
+# Công việc `windows-latest` trong CI là thứ canh rằng dòng này còn tác dụng.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
